@@ -166,3 +166,5 @@ La forma rápida y sucia (quick and dirty)
 ```
 killall java
 ```
+
+**Nota: Documentación de Solr completa en http://lucene.apache.org/solr/**
