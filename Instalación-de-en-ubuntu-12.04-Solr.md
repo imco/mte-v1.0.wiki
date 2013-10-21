@@ -42,10 +42,127 @@ unzip solr-4.4.0.zip</pre></code>
 cd solr-demo
 vi solr.xml</pre></code>
   Guardar lo siguiente en el archivo
-<pre><code><?xml version="1.0" encoding="UTF-8" ?>
+```
+<?xml version="1.0" encoding="UTF-8" ?>
 <solr>
 	<cores adminPath="/admin/cores">
 		<core name="mte" instanceDir="mte" />
 	</cores>
-</solr></pre></code>
-  Esto le dice a Solr que hay un core que se llama mte en la carpeta mte.  
+</solr>
+```
+  Esto le dice a Solr que hay un core que se llama mte en la carpeta mte. Ahora, creamos las carpetas necesarias para el core y el archivo schema.
+```
+mkdir mte
+cd mte
+mkdir conf
+cd conf
+vi schema.xml
+```
+
+  Guardamos lo siguiente en el archivo
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<schema name="mte" version="1.5">
+  <fields>
+    <field name="cct" type="string" indexed="true" stored="true" required="true"/>
+    <field name="nombre" type="text_es" indexed="true" stored="true" required="true"/>
+    <field name="direccion" type="text_es" indexed="true" stored="true" required="true"/>
+    <field name="codigo_postal" type="string" indexed="true" stored="true" required="true"/>
+    <dynamicField name="*_coordinate"  type="double" indexed="true"  stored="true"/>
+    <field name="nivel" type="int" indexed="true" stored="true" />
+    <field name="nom_nivel" type="string" indexed="false" stored="true"/>
+
+    <field name="promedio_general" type="float" indexed="false" stored="true" />
+    <field name="promedio_matematicas" type="float" indexed="false" stored="true" />
+    <field name="promedio_espaniol" type="float" indexed="false" stored="true" />
+
+    <field name="control" type="int" indexed="true" stored="true" />
+
+    <field name="rank_entidad" type="int" indexed="true" stored="true" />
+    <field name="rank_nacional" type="int" indexed="true" stored="true" />
+
+    <field name="entidad" type="int" indexed="true" stored="true" />
+    <field name="nom_entidad" type="string" indexed="false" stored="true" required="true"/>
+
+
+    <field name="municipio" type="int" indexed="true" stored="true" />
+    <field name="nom_municipio" type="string" indexed="false" stored="true" required="true"/>
+
+
+    <field name="localidad" type="int" indexed="true" stored="true" />
+    <field name="nom_localidad" type="string" indexed="false" stored="true" required="true"/>
+
+    <field name="poco_confiables" type="int" indexed="true" stored="true" />
+    <field name="total_evaluados" type="int" indexed="true" stored="true" />
+
+    <field name="text" type="text_general" multiValued="true" indexed="true" stored="false" />
+    <copyField source="nombre" dest="text" />
+    <copyField source="direccion" dest="text" />
+  </fields>
+  <uniqueKey>cct</uniqueKey>
+  <types>
+    <fieldType name="string" class="solr.StrField" />
+    <fieldType name="location" class="solr.LatLonType" subFieldSuffix="_coordinate"/>
+    <fieldType name="int" class="solr.TrieIntField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="float" class="solr.TrieFloatField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="double" class="solr.TrieDoubleField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="text_es" class="solr.TextField">
+      <analyzer>
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.ASCIIFoldingFilterFactory"/>
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+    </fieldType>
+    <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100">
+      <analyzer>
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.ASCIIFoldingFilterFactory"/>
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+    </fieldType>
+  </types>
+</schema>
+vi solrconfig.xml
+	<?xml version="1.0" encoding="UTF-8" ?>
+<config>
+  <luceneMatchVersion>LUCENE_43</luceneMatchVersion>
+  <requestDispatcher handleSelect="false">
+    <httpCaching never304="true" />
+  </requestDispatcher>
+
+  <requestHandler name="/select" class="solr.SearchHandler" >
+    <lst name="defaults">
+      <str name="df">text</str>
+      <str name="wt">ruby</str>
+      <str name="indent">true</str>
+    </lst>
+  </requestHandler>
+  <requestHandler name="/update" class="solr.UpdateRequestHandler" />
+  <requestHandler name="/admin" class="solr.admin.AdminHandlers" />
+  <requestHandler name="/analysis/field" class="solr.FieldAnalysisRequestHandler" startup="lazy" />
+</config>
+```
+
+9. **Últimos ajustes**
+```
+cd
+cp solr-4.4.0/example/exampledocs/post.jar solr-demo/
+```
+
+10. **¿Cómo inicio Solr?**
+```
+cd /home/mte/solr-4.3.1/example/
+java -Dsolr.solr.home=/home/mte/solr-demo/ -jar start.jar &
+```
+
+11. **¿Cómo cargar los datos?**
+```
+cd /home/mte/solr-demo/
+java -Dauto -Durl=http://localhost:8983/solr/mte/update -jar post.jar mte/archivo.csv 
+```
+
+12. **¿Cómo detengo solr?**
+La forma rápida y sucia (quick and dirty)
+```
+killall java
+```
