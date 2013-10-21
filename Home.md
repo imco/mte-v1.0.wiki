@@ -1,1 +1,1 @@
-Welcome to the mte-v1.0 wiki!
+Bienvenido al wiki de MejoraTuEscuela.org!
