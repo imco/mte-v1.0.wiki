@@ -13,13 +13,13 @@
 
 En la línea de comandos de git clonar en la carpeta de su preferencia el framework MXNPHP
 
-git clone https://github.com/el-sonny/mxnphp.git
+`git clone https://github.com/el-sonny/mxnphp.git`
 
 2. Clonar el Proyecto Mejora tu Escuela:
 
 Desde la línea de comandos de git clonar en la carpeta de su preferencia el Proyecto Mejoratuescuela.
 
-git clone https://github.com/imco/mte-v1.0.git
+`git clone https://github.com/imco/mte-v1.0.git`
 
 3. Importar la base de datos:
 
