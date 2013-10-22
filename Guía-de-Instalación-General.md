@@ -17,19 +17,21 @@
 
 2. **Clonar el Proyecto Mejora tu Escuela.**
 
- Desde la línea de comandos de git clonar en la carpeta de su preferencia el Proyecto Mejoratuescuela.
+ Desde la línea de comandos de git clonar en la carpeta de su preferencia el proyecto Mejoratuescuela.
 
  `git clone https://github.com/imco/mte-v1.0.git`
 
 3. **Importar la base de datos.**
 
- Descargar el dump de la base de datos mysql desde:
+ Descargar el dump de la base de datos mySQL desde:
 
  Después crear una nueva base de datos en su servidor e importar el dump con el método de su preferencia (linea de comandos, phpmyadmin, etc). Se debe también tener un usuario de preferencia con contraseña con todos los permisos para acceder a la base de datos.
 
 4. **Crear un Host Virtual en Apache.**
 
- Mejoratuescuela debe ejecutarse desde el DocumentRoot, para lograr esto se debe crear un host virtual donde además se especificará el archivo de configuración, después se hará una configuración ejemplo para un servidor local:
+ Mejoratuescuela debe ejecutarse desde el DocumentRoot, para lograr esto se debe crear un host virtual donde además se especificará el archivo de configuración, después se hará una configuración.
+
+Ejemplo para un servidor local:
 
  ```
 <VirtualHost *:80>
@@ -46,6 +48,14 @@
         DirectoryIndex index.html index.php
 </VirtualHost>
 ```
+
+Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
+El ServerName y ServerAlias igual deberán llevar 
+ La linea:
+
+`SetEnv APPLICATION_ENV "sample_config"`
+
+
 
  Dependiendo de su Sistema Operativo se deberá consultar la documentación de Apache para configurar el virtual host.
 
