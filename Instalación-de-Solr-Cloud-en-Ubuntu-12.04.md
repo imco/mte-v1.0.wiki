@@ -24,7 +24,7 @@ Asignamos un ID númerico al servidor en cuestión, por ejemplo "1", esto se hac
 sudo echo 1 > /var/zookeeper/myid
 ...
 
-#3. Configuración del Ensable de Zookeeper
+##3. Configuración del Ensable de Zookeeper
 
 Se le llama Ensamble de Zookeper a un conjunto de servidores Zookeeper sincronizados con la fninalidad de mantener redundancia y por ende tolerancia a fallas ante una posible caida de alguno de los servidores, para que el ensamble pueda funcionar correctamente se requiere que al menos N/2 + 1 servidores se encuentren de en linea, por esta naturaleza se sugiere utilizar un número impar de servidores. 
 
@@ -209,3 +209,8 @@ La metodología es igual que para un solo Core:
 ...
 java -Dauto -Durl=http://localhost:8983/solr/mte/update -jar /home/mte/solr-4.4.0/mte/exampledocs/post.jar data-file.csv
 ...
+
+##Referencias
+[Solr Wiki (Ingles)](https://wiki.apache.org/solr/SolrCloud)
+[Documentation Apache Solr](https://zookeeper.apache.org/doc/r3.3.4/zookeeperStarted.html)
+
