@@ -31,7 +31,8 @@ Después crear una nueva base de datos en su servidor e importar el dump con el 
 
 Mejoratuescuela debe ejecutarse desde el DocumentRoot, para lograr esto se debe crear un host virtual donde además se especificará el archivo de configuración, después se hará una configuración ejemplo para un servidor local:
 
-`<VirtualHost *:80>
+<pre><code>
+<VirtualHost *:80>
      DocumentRoot "/var/www/htdocs/mejoratuescuela"
      ServerName  mejoratuescuela
      ServerAlias www.mejoratuescuela
@@ -43,7 +44,8 @@ Mejoratuescuela debe ejecutarse desde el DocumentRoot, para lograr esto se debe 
                 Order allow,deny
         </Directory>
         DirectoryIndex index.html index.php
-</VirtualHost>`
+</VirtualHost>
+</code></pre>
 
 Dependiendo de su Sistema Operativo se deberá consultar la documentación de Apache para configurar el virtual host.
 
