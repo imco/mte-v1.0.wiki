@@ -49,18 +49,16 @@ Ejemplo para un servidor local:
 </VirtualHost>
 ```
 
-Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
-El ServerName y ServerAlias igual deberán llevar 
- La linea:
-
+* Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
+* El ServerName y ServerAlias igual deberán llevar los valores relevantes según la configuración de su servidor.  
+* En la linea:
 `SetEnv APPLICATION_ENV "sample_config"`
-
-
+ Reemplaze sample_config por el nombre que le quiera asignar a su archivo de configuración dentro del software. Recomendamos usar el sufijo _config para evitar conflictos de clases.
 
  Dependiendo de su Sistema Operativo se deberá consultar la documentación de Apache para configurar el virtual host.
 
 5. **Crear el archivo de configuración.**
 
- En la carpeta del proyecto encontrará una carpeta "config", dentro de la carpeta verá un archivo "config.sample_config.php" copie el archivo y renómbrelo con el valor que asignó en la configuración virtual de la siguiente manera config.<variable>.php, se recomienda que la variable esté seguida de _config para evitar que el nombre de la clase haga conflicto con alguna de las clases en uso en el proyecto.
+ En la carpeta del proyecto encontrará una carpeta "config", dentro de la carpeta verá un archivo "config.sample_config.php" copie el archivo y renómbrelo con el valor que asignó en la configuración virtual de la siguiente manera config.<variable>.php.
  Abra el archivo y cambie las variables de dirección http, y base de datos. Finalmente para el valor MXNPHP dir ingrese la ruta donde clonó el framework MXNPHP.
  Abra su navegador y navegue hacia la dirección http que ha asignado a su proyecto en el virtual host, debe ver la pagina principal como aparece en mejoratuescuela.org.
