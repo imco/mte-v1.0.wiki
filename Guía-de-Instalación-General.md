@@ -33,7 +33,7 @@
 
  Mejoratuescuela debe ejecutarse desde el DocumentRoot, para lograr esto se debe crear un host virtual donde además se especificará el archivo de configuración, después se hará una configuración.
 
-Ejemplo para un servidor local:
+ Ejemplo para un servidor local:
 
  ```
 <VirtualHost *:80>
@@ -64,3 +64,8 @@ Ejemplo para un servidor local:
  En la carpeta del proyecto encontrará una carpeta "config", dentro de la carpeta verá un archivo "config.sample_config.php" copie el archivo y renómbrelo con el valor que asignó en la configuración virtual de la siguiente manera config.\<variable\>.php.
  Abra el archivo y cambie las variables de dirección http, y base de datos. Tambien cambie el nombre de la clase y el constructor al que asigno como nombre del archivo. Finalmente para el valor MXNPHP dir ingrese la ruta donde clonó el framework MXNPHP.
  Abra su navegador y navegue hacia la dirección http que ha asignado a su proyecto en el virtual host, debe ver la pagina principal como aparece en mejoratuescuela.org.
+
+6. **Configurar direccion de servidor SOLR (opcional)**
+ Si instalo un servidor de SOLR debe agregar a su archivo de configuración la siguiente linea dentro del constructor:
+
+`$this->solr_server = 'http://\<url de su servidor\>';`
