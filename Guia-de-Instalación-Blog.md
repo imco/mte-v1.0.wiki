@@ -1,4 +1,4 @@
-# Instalacin del blog de Mejoratuescuela
+# Instalación del blog de Mejoratuescuela
 
 Esta guía describe cómo configurar e instalar el blog de Mejora tu escuela
 
