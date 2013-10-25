@@ -61,6 +61,6 @@ Ejemplo para un servidor local:
 
 5. **Crear el archivo de configuración.**
 
- En la carpeta del proyecto encontrará una carpeta "config", dentro de la carpeta verá un archivo "config.sample_config.php" copie el archivo y renómbrelo con el valor que asignó en la configuración virtual de la siguiente manera config.<variable>.php.
- Abra el archivo y cambie las variables de dirección http, y base de datos. Finalmente para el valor MXNPHP dir ingrese la ruta donde clonó el framework MXNPHP.
+ En la carpeta del proyecto encontrará una carpeta "config", dentro de la carpeta verá un archivo "config.sample_config.php" copie el archivo y renómbrelo con el valor que asignó en la configuración virtual de la siguiente manera config.\<variable\>.php.
+ Abra el archivo y cambie las variables de dirección http, y base de datos. Tambien cambie el nombre de la clase y el constructor al que asigno como nombre del archivo. Finalmente para el valor MXNPHP dir ingrese la ruta donde clonó el framework MXNPHP.
  Abra su navegador y navegue hacia la dirección http que ha asignado a su proyecto en el virtual host, debe ver la pagina principal como aparece en mejoratuescuela.org.
