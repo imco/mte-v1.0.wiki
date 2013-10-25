@@ -152,7 +152,7 @@ cp solr-4.4.0/example/exampledocs/post.jar solr-demo/
 
 10. **¿Cómo inicio Solr?**
 ```
-cd /home/mte/solr-4.3.1/example/
+cd /home/mte/solr-4.4.0/example/
 java -Dsolr.solr.home=/home/mte/solr-demo/ -jar start.jar &
 ```
 
