@@ -36,7 +36,7 @@
  Ejemplo para un servidor local:
 
  ```
-<VirtualHost *:80>
+ <VirtualHost *:80>
      DocumentRoot "/var/www/htdocs/mejoratuescuela"
      ServerName  mejoratuescuela
      ServerAlias www.mejoratuescuela
@@ -48,8 +48,8 @@
                 Order allow,deny
         </Directory>
         DirectoryIndex index.html index.php
-</VirtualHost>
-```
+ </VirtualHost>
+ ```
 
  * Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
  * El ServerName y ServerAlias igual deberán llevar los valores relevantes según la configuración de su servidor.  
