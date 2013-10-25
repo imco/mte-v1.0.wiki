@@ -123,8 +123,10 @@ vi schema.xml
   </types>
 </schema>
 ```
-En linea de comando `vi solrconfig.xml` 
-```<?xml version="1.0" encoding="UTF-8" ?>
+
+  En linea de comando `vi solrconfig.xml`
+```
+<?xml version="1.0" encoding="UTF-8" ?>
 <config>
   <luceneMatchVersion>LUCENE_43</luceneMatchVersion>
   <requestDispatcher handleSelect="false">
@@ -154,6 +156,10 @@ cp solr-4.4.0/example/exampledocs/post.jar solr-demo/
 ```
 cd /home/mte/solr-4.4.0/example/
 java -Dsolr.solr.home=/home/mte/solr-demo/ -jar start.jar &
+```
+13. **¿Como acceso al panel de Solr**
+```
+http://(ip o nombre de dominio de tu servidor):8983/solr
 ```
 
 11. **¿Cómo cargar los datos?**
