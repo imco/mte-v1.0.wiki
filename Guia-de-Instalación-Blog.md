@@ -16,4 +16,4 @@ Esta guía describe cómo configurar e instalar el blog de Mejora tu escuela
 
 3. **Configuar WP**
 
-En Apariencia -> temas activar el theme “blog-mte_v01”
+ En Apariencia -> temas activar el theme “blog-mte_v01”
