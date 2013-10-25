@@ -122,8 +122,9 @@ vi schema.xml
     </fieldType>
   </types>
 </schema>
-vi solrconfig.xml
-	<?xml version="1.0" encoding="UTF-8" ?>
+```
+En linea de comando `vi solrconfig.xml` 
+```<?xml version="1.0" encoding="UTF-8" ?>
 <config>
   <luceneMatchVersion>LUCENE_43</luceneMatchVersion>
   <requestDispatcher handleSelect="false">
