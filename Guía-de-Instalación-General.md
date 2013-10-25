@@ -24,7 +24,7 @@
 3. **Importar la base de datos.**
 
  Descargar el dump de la base de datos mySQL desde:
- `https://www.dropbox.com/s/3mpv78y9ukv8gsk/mejoratuescuela.sql`
+ [https://www.dropbox.com/s/3mpv78y9ukv8gsk/mejoratuescuela.sql](https://www.dropbox.com/s/3mpv78y9ukv8gsk/mejoratuescuela.sql)
 
 
  Después crear una nueva base de datos en su servidor e importar el dump con el método de su preferencia (linea de comandos, phpmyadmin, etc). Se debe también tener un usuario de preferencia con contraseña con todos los permisos para acceder a la base de datos.
