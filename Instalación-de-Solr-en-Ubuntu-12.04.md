@@ -34,7 +34,7 @@ usermod -a -G sudo test
 6. **Instalar solr-jetty.**
 <pre><code>su mte
 cd
-wget http://apache.webxcreen.org/lucene/solr/4.4.0/solr-4.4.0.zip
+wget https://archive.apache.org/dist/lucene/solr/4.4.0/solr-4.4.0.zip
 unzip solr-4.4.0.zip</pre></code>
 
 7. **Configurar Solr.**
