@@ -51,9 +51,9 @@
  </VirtualHost>
  ```
 
- * Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
- * El ServerName y ServerAlias igual deberán llevar los valores relevantes según la configuración de su servidor.  
- * En la linea:
+ Re-emplaze las rutas (/var/www/htdocs/mejoratuescuela)con la ruta donde ha guardado su proyecto.
+ El ServerName y ServerAlias igual deberán llevar los valores relevantes según la configuración de su servidor.  
+ En la linea:
  `SetEnv APPLICATION_ENV "sample_config"`
  Reemplaze sample_config por el nombre que le quiera asignar a su archivo de configuración dentro del software. Recomendamos usar el sufijo _config para evitar conflictos de clases.
 
