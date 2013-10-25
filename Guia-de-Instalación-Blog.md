@@ -14,7 +14,7 @@ Esta guía describe cómo configurar e instalar el blog de Mejora tu escuela
 
  `git clone https://github.com/imco/blog-mte_v01.git`
 
-3. **Configuar WP**
+3. **Configuar Wordpress**
 
  Ingresar a /wp-admin.
  En Apariencia -> temas activar el theme “blog-mte_v01”
