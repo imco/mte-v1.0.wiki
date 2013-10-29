@@ -14,15 +14,12 @@ La instalación de Apache Zookeper es muy sencilla basta con descargar y descomp
 tar -xvf zookeeper-3.4.5.tar.gz</code></pre>
 
 Creamos la carpeta de datos de Zookeeper y cambiamos el propietario, este paso es dependiente del usuario que habrá de ejecutar el proceso, en este caso utilizaremos al usuario test:
-<pre><code>
-sudo mkdir /var/zookeeper
+<pre><code>sudo mkdir /var/zookeeper
 sudo chown -R test:test /var/zookeeper
 </code></pre>
 
 Asignamos un ID númerico al servidor en cuestión, por ejemplo "1", esto se hace por medio del archivo myid en la directorio de datos de Zookeeper:
-<pre><code>
-sudo echo 1 > /var/zookeeper/myid
-</code></pre>
+<pre><code>sudo echo 1 > /var/zookeeper/myid</code></pre>
 
 ##3. Configuración del Ensable de Zookeeper
 
@@ -30,17 +27,18 @@ Se le llama Ensamble de Zookeper a un conjunto de servidores Zookeeper sincroniz
 
 En este tutorial habremos de configurar nuestro ensamble con 3 servidores.
 
-En el archivo zookeeper-3.4.5/conf/zoo.cfg copiar la siguiente configuración, sustituyendo las IP por los valores que correspondan a los servidores que formarán el ensamble
-<pre><code>
-tickTime=2000
+En el archivo:
+<pre><code>vi zookeeper-3.4.5/conf/zoo.cfg</code></pre>
+
+copiar la siguiente configuración, sustituyendo las IP por los valores que correspondan a los servidores que formarán el ensamble
+<pre><code>tickTime=2000
 dataDir=/var/zookeeper
 clientPort=9983
 initLimit=5
 syncLimit=2
 server.1=10.182.34.240:2888:3888
 server.2=10.182.29.142:2888:3888
-server.3=10.183.0.170:2888:3888
-<code></pre>
+server.3=10.183.0.170:2888:3888<code></pre>
 
 *tickTime*
 	Es la unidad basica de tiempo utilizada por Zookeeper, dos veces el tickTime es el timeout, medida en milisegundos.
@@ -62,17 +60,16 @@ server.3=10.183.0.170:2888:3888
 
 ##4. Inicialización de Zookeeper
 Para ejecutar una instancia de Zookeeper ejecutamos el siguiente script:
-<pre><code>
-zookeeper-3.4.5/bin/zkServer.sh start
-</code></pre>
+<pre><code>zookeeper-3.4.5/bin/zkServer.sh start</code></pre>
 
 ###Inicialización automática
 Para evitarnos la necesidad de tener e inicializar manualemnet el servicio de zookeper, podemos indicarle al sistema en que momentos iniciar o detener el servcio mediante un archivo de configuración localizado en el path /etc/init/.
 
-Copiamos el código a continuación a un nuevo archivo /etc/init/zookeeper.conf la línea 10 especifica el usuario que habrá de ejecutar el proceso, este deberá ser el mismo que el propietario de la carpeta /var/zookeeper
-<pre><code>
-setuid test
-</code></pre>
+Copiamos el código a continuación a un nuevo archivo
+<pre><code>sudo vi /etc/init/zookeeper.conf</code></pre>
+
+la línea 10 especifica el usuario que habrá de ejecutar el proceso, este deberá ser el mismo que el propietario de la carpeta /var/zookeeper
+<pre><code>setuid mte</code></pre>
 
 <pre><code># zookeeperservice - zookeeperservice job file
 description "Zookeeper service configuration"
@@ -84,7 +81,7 @@ author "Emir Herrera <emir.herrera@imco.org.mx>"
 # See a list of stanzas here: http://upstart.ubuntu.com/wiki/Stanzas#respawn
 
 # Sets the user ID
-setuid test
+setuid mte
 # When to start the service
 start on runlevel [2345]
 
@@ -117,37 +114,28 @@ De forma similar para detener el servicio hacemos uso del comando:
 ###Prueba de conexión
 
 Para validar que el servidor esté escuchando conexiones correctamente nos conectamos mediante Telnet:
-<pre><code>
-telnet localhost 9983
-</code></pre>
+<pre><code>telnet localhost 9983</code></pre>
 
 Una salida similar a esta indica que el servidor esta recibiendo conexiones correctamente:
-<pre><code>
-Trying 127.0.0.1...
+<pre><code>Trying 127.0.0.1...
 Connected to localhost.
-Escape character is '^]'.
-</code></pre>
+Escape character is '^]'.</code></pre>
 
 ##5. Configuración e inicialización automática del Solr Core MTE
 
 ###Limpieza previa de los datos
 Para asegurarnos de que tenemos una instancia limpia, eliminamos cualquier dato que pueda contener el core que deseamos replicar:
-<pre><code>
-rm /home/mte/solr-4.4.0/mte/solr/mte/data/*
-</code></pre>
+<pre><code>rm /home/mte/solr-4.4.0/mte/solr/mte/data/*</code></pre>
 
 ###Inicialización manual
 Con el parámetro *zkHost* le indicamos los hosts y puertos de Zookeeper, recordemos que es el Zookeeper quien se encarga de sincronizar la configuración y datos entre servidores
-<pre><code>
-java -Dbootstrap_confdir=solr/mte/conf -Dcollection.configName=mte -DzkHost=10.182.34.240:9983,10.182.29.142:9983,10.183.0.170:9983 -jar start.jar > /dev/null & echo $! > /home/mte/solr.PID
-</code></pre>
+<pre><code>java -Dbootstrap_confdir=solr/mte/conf -Dcollection.configName=mte -DzkHost=10.182.34.240:9983,10.182.29.142:9983,10.183.0.170:9983 -jar start.jar > /dev/null & echo $! > /home/mte/solr.PID</code></pre>
 
 
 ###Inicialización automática
 Para poder inicializar el Solr Core de MTE cómo un servicio más del sistema copiamos el código a continuación en un nuevo archivo /etc/init/solr-mte.conf
 
-<pre><code>
-# solr-mte - solr-mte job file
+<pre><code># solr-mte - solr-mte job file
 description "Solr MTE Collection service configurationº"
 author "Emir Herrera <emir.herrera@gmail.com>"
 
@@ -200,18 +188,13 @@ De forma similar para detener el servicio hacemos uso del comando:
 ###Prueba de conexión
 Para probar la conectividad basta con abrir un explorador:
 
-<pre><code>
-http://localhost:8893/
-</code></pre>
+<pre><code>http://localhost:8893/</code></pre>
 
 ###Carga de datos
 La metodología es igual que para un solo Core:
 
-<pre><code>
-java -Dauto -Durl=http://localhost:8983/solr/mte/update -jar /home/mte/solr-4.4.0/mte/exampledocs/post.jar data-file.csv
-</code></pre>
+<pre><code>java -Dauto -Durl=http://localhost:8983/solr/mte/update -jar /home/mte/solr-4.4.0/mte/exampledocs/post.jar data-file.csv</code></pre>
 
 ##Referencias
 [Solr Wiki (Ingles)](https://wiki.apache.org/solr/SolrCloud)
 [Documentation Apache Solr](https://zookeeper.apache.org/doc/r3.3.4/zookeeperStarted.html)
-
