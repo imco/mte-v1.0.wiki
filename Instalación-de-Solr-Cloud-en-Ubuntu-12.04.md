@@ -15,11 +15,11 @@ tar -xvf zookeeper-3.4.5.tar.gz</code></pre>
 
 Creamos la carpeta de datos de Zookeeper y cambiamos el propietario, este paso es dependiente del usuario que habrá de ejecutar el proceso, en este caso utilizaremos al usuario test:
 <pre><code>sudo mkdir /var/zookeeper
-sudo chown -R test:test /var/zookeeper
+sudo chown -R mte:mte /var/zookeeper
 </code></pre>
 
 Asignamos un ID númerico al servidor en cuestión, por ejemplo "1", esto se hace por medio del archivo myid en la directorio de datos de Zookeeper:
-<pre><code>sudo echo 1 > /var/zookeeper/myid</code></pre>
+<pre><code>echo 1 > /var/zookeeper/myid</code></pre>
 
 ##3. Configuración del Ensable de Zookeeper
 
@@ -105,11 +105,11 @@ post-stop script
 end script
 </code></pre>
 
-Ahora el Zookeoer se inicializará junto con el sistema, para detenerlo ejecutamos el siguiente comando en la consola:
-<pre><code>sudo stop solr-mte</code></pre>
+Ahora el Zookeeper se inicializará junto con el sistema, para detenerlo ejecutamos el siguiente comando en la consola:
+<pre><code>sudo stop zookeeper</code></pre>
 
 De forma similar para detener el servicio hacemos uso del comando:
-<pre><code>sod start solr-mte</code></pre>
+<pre><code>sudo start zookeeper</code></pre>
 
 ###Prueba de conexión
 
@@ -125,7 +125,87 @@ Escape character is '^]'.</code></pre>
 
 ###Limpieza previa de los datos
 Para asegurarnos de que tenemos una instancia limpia, eliminamos cualquier dato que pueda contener el core que deseamos replicar:
-<pre><code>rm /home/mte/solr-4.4.0/mte/solr/mte/data/*</code></pre>
+<pre><code>rm /home/mte/solr-demo/mte/data/*</code></pre>
+
+###Esquema de datos
+Cuando se iniciliza Solr en modo Cloud, es necesario que el archivo de esquema incluya los campos:
+
+...
+<field name="_version_" type="long" indexed="true" stored="true"/>
+<fieldType name="long" class="solr.TrieLongField" precisionStep="0" positionIncrementGap="0"/>
+...
+
+Hay que verificar que existan en el archivo:
+<pre><code>vi /home/mte/solr-demo/mte/conf/schema.xml</code></pre>
+De lo contrario cargar el nuevo esquema:
+
+<pre><code><?xml version="1.0" encoding="UTF-8" ?>
+<schema name="mte" version="1.5">
+  <fields>
+    <field name="cct" type="string" indexed="true" stored="true" required="true"/>
+    <field name="nombre" type="text_es" indexed="true" stored="true" required="true"/>
+    <field name="direccion" type="text_es" indexed="true" stored="true" required="true"/>
+    <field name="codigo_postal" type="string" indexed="true" stored="true" required="true"/>
+    <dynamicField name="*_coordinate"  type="double" indexed="true"  stored="true"/>
+    <field name="nivel" type="int" indexed="true" stored="true" />
+    <field name="nom_nivel" type="string" indexed="false" stored="true"/>
+
+    <field name="promedio_general" type="float" indexed="false" stored="true" />
+    <field name="promedio_matematicas" type="float" indexed="false" stored="true" />
+    <field name="promedio_espaniol" type="float" indexed="false" stored="true" />
+
+    <field name="control" type="int" indexed="true" stored="true" />
+
+    <field name="rank_entidad" type="int" indexed="true" stored="true" />
+    <field name="rank_nacional" type="int" indexed="true" stored="true" />
+
+    <field name="entidad" type="int" indexed="true" stored="true" />
+    <field name="nom_entidad" type="string" indexed="false" stored="true" required="true"/>
+
+    
+    <field name="municipio" type="int" indexed="true" stored="true" />
+    <field name="nom_municipio" type="string" indexed="false" stored="true" required="true"/>
+
+    
+    <field name="localidad" type="int" indexed="true" stored="true" />
+    <field name="nom_localidad" type="string" indexed="false" stored="true" required="true"/>
+
+    <field name="poco_confiables" type="int" indexed="true" stored="true" />
+    <field name="total_evaluados" type="int" indexed="true" stored="true" />
+    <field name="grados" type="int" indexed="true" stored="true" />
+    <field name="turno" type="int" indexed="true" stored="true" />
+    <field name="_version_" type="long" indexed="true" stored="true"/> 
+    <field name="text" type="text_general" multiValued="true" indexed="true" stored="false" />
+    <copyField source="nombre" dest="text" />
+    <copyField source="direccion" dest="text" />
+  </fields>
+  <uniqueKey>cct</uniqueKey>
+  <types>
+    <fieldType name="string" class="solr.StrField" /> 
+    <fieldType name="location" class="solr.LatLonType" subFieldSuffix="_coordinate"/>
+    <fieldType name="int" class="solr.TrieIntField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="float" class="solr.TrieFloatField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="long" class="solr.TrieLongField" precisionStep="0" positionIncrementGap="0"/>
+
+    <fieldType name="double" class="solr.TrieDoubleField" precisionStep="0" positionIncrementGap="0"/>
+    <fieldType name="text_es" class="solr.TextField">
+      <analyzer>
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.ASCIIFoldingFilterFactory"/>
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+    </fieldType>
+    <fieldType name="text_general" class="solr.TextField" positionIncrementGap="100">
+      <analyzer>
+        <tokenizer class="solr.StandardTokenizerFactory"/>
+        <filter class="solr.ASCIIFoldingFilterFactory"/>
+        <filter class="solr.LowerCaseFilterFactory"/>
+      </analyzer>
+    </fieldType>
+  </types>
+</schema>
+</code></pre>
+
 
 ###Inicialización manual
 Con el parámetro *zkHost* le indicamos los hosts y puertos de Zookeeper, recordemos que es el Zookeeper quien se encarga de sincronizar la configuración y datos entre servidores
@@ -133,7 +213,9 @@ Con el parámetro *zkHost* le indicamos los hosts y puertos de Zookeeper, record
 
 
 ###Inicialización automática
-Para poder inicializar el Solr Core de MTE cómo un servicio más del sistema copiamos el código a continuación en un nuevo archivo /etc/init/solr-mte.conf
+Para poder inicializar el Solr Core de MTE cómo un servicio más del sistema copiamos el código a continuación en un nuevo archivo
+
+<pre><code>sudo vi /etc/init/solr-mte.conf</code></pre>
 
 <pre><code># solr-mte - solr-mte job file
 description "Solr MTE Collection service configurationº"
@@ -161,9 +243,9 @@ expect fork
 # Start the process
 pre-start script
 if [ ! -f /home/mte/solr.PID ]; then
-	cd /home/mte/solr-4.4.0/mte/
+	cd /home/mte/solr-4.4.0/example/
 
-	java -Dbootstrap_confdir=solr/mte/conf -Dcollection.configName=mte -DzkHost=10.182.34.240:9983,10.182.29.142:9983,10.183.0.170:9983 -jar start.jar > /dev/null & echo $! > /home/mte/solr.PID
+	java -Dbootstrap_confdir=/home/mte/solr-demo/mte/conf -Dsolr.solr.home=/home/mte/solr-demo/ -Dcollection.configName=mte -DzkHost=10.182.34.240:9983,10.182.29.142:9983,10.183.0.170:9983 -jar start.jar > /dev/null & echo $! > /home/mte/solr.PID
 #	_pid="`jobs -l | awk '{print $2}'`"
 
 #	echo $_pid > /home/mte/solr.PID
@@ -186,14 +268,16 @@ De forma similar para detener el servicio hacemos uso del comando:
 <pre><code>sod start solr-mte</code></pre>
 
 ###Prueba de conexión
-Para probar la conectividad basta con abrir un explorador:
+Puedes verificar el correcto funcionamiento del core mediante un browser en:
 
-<pre><code>http://localhost:8893/</code></pre>
+<pre><code>http://localhost:8983/solr/#/mte</code></pre>
 
 ###Carga de datos
 La metodología es igual que para un solo Core:
 
 <pre><code>java -Dauto -Durl=http://localhost:8983/solr/mte/update -jar /home/mte/solr-4.4.0/mte/exampledocs/post.jar data-file.csv</code></pre>
+
+
 
 ##Referencias
 [Solr Wiki (Ingles)](https://wiki.apache.org/solr/SolrCloud)
