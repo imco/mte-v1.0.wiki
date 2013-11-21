@@ -69,3 +69,9 @@
  Si instalo un servidor de SOLR debe agregar a su archivo de configuración la siguiente linea dentro del constructor:
 
  `$this->solr_server = 'http://<url de su servidor>';`
+
+7. **Instalar blog (opcional)**
+
+Consulte esta pagina para instalar el blog:
+
+https://github.com/imco/mte-v1.0/wiki/Guia-de-Instalaci%C3%B3n-Blog
