@@ -72,6 +72,5 @@
 
 7. **Instalar blog (opcional)**
 
-Consulte esta pagina para instalar el blog:
-
-https://github.com/imco/mte-v1.0/wiki/Guia-de-Instalaci%C3%B3n-Blog
+ Consulte esta pagina para instalar el blog:
+ https://github.com/imco/mte-v1.0/wiki/Guia-de-Instalaci%C3%B3n-Blog
