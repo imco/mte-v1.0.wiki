@@ -1,8 +1,5 @@
-Apache + PHP
+Apache + PHP + Ubuntu 14.04
 ========
-## Requirements: 
-- Ubuntu 14.04 LTS
-- Terminal
 
 - Update the server
 

@@ -1,11 +1,11 @@
 ## Requerimientos:
 
-- Apache > 2.2 (con mod_rewrite)
-- MySql > 5.1
-- PHP > 5.3 (opción de Short Open Tags habilitada)
+- Apache > 2.4.7 (con mod_rewrite)
+- PostgreSQL > 9.3
+- PHP > 5.5.9 (opción de Short Open Tags habilitada)
 - Git
 - Apache SOLR (opcional)
-- Memcached (opcional)
+- Memcached
 
 ## Instalación:
 
