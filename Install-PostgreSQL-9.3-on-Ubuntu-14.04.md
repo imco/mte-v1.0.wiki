@@ -49,3 +49,6 @@ Note that you have to change the ip address and subnetmask to whatever you need.
 - To check if, at least, postgresql is running in the desired ip and port, install nmap and test.
 
 `apt-get install nmap -y && nmap X.X.X.X`
+
+
+[Home](wiki/Home) | [Apache Solr 4.9.0 on ubuntu 14.04](wiki/Install-Apache-Solr-4.9.0-on-Ubuntu-14.04-Trusty)
