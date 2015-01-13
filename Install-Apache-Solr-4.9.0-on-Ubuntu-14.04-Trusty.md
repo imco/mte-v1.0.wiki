@@ -29,3 +29,5 @@ exit
 5. Copiar crear el archivo /etc/init/solr.conf con el siguiente contenido:
 ```
 wget -O /etc/init/solr.conf https://raw.githubusercontent.com/imco/mte-v1.0/master/INSTALL/solr-4.9.0/solr.conf
+
+[PostgreSQL on Ubuntu 14.04](../Install-PostgreSQL-9.3-on-Ubuntu-14.04) | [Memcached on ubuntu 14.04](../Install-Memcached-on-Ubuntu-14.04)
