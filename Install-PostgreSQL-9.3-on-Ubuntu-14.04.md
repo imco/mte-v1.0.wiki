@@ -51,4 +51,4 @@ Note that you have to change the ip address and subnetmask to whatever you need.
 `apt-get install nmap -y && nmap X.X.X.X`
 
 
-[Home](../Home) | [Apache Solr 4.9.0 on ubuntu 14.04](../Install-Apache-Solr-4.9.0-on-Ubuntu-14.04-Trusty)
+[Home](Home) | [Apache Solr 4.9.0 on ubuntu 14.04](Install-Apache-Solr-4.9.0-on-Ubuntu-14.04-Trusty)
