@@ -78,4 +78,4 @@
 	STAT reclaimed 0
 	END
 	```
-[Apache Solr 4.9.0 on ubuntu 14.04](../Install-Apache-Solr-4.9.0-on-Ubuntu-14.04-Trusty) | [Home](../Home)
+[Apache Solr 4.9.0 on ubuntu 14.04](Install-Apache-Solr-4.9.0-on-Ubuntu-14.04-Trusty) | [Home](Home)
