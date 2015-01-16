@@ -1,6 +1,10 @@
 * Update and Upgrade the system
 
-		`apt-get update && apt-get upgrade -y`
+	`apt-get update && apt-get upgrade -y`
+
+* Set the appropriate encoding (since we speak spanish in México, we need es_MX.UTF-8)
+
+	`locale-gen es_MX.UTF-8`
 
 * Install mongo
 
